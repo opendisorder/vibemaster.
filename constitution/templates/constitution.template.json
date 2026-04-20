@@ -1,0 +1,201 @@
+{
+  "version": "2.0.0",
+  "project": {
+    "id": "{{PROJECT_ID}}",
+    "name": "{{PROJECT_NAME}}",
+    "purpose": "",
+    "description": "",
+    "tags": [],
+    "status": "planning",
+    "health_score": 100,
+    "created_at": "{{CREATED_AT}}",
+    "last_updated": "{{LAST_UPDATED}}",
+    "last_development_date": "{{LAST_UPDATED}}",
+    "target_launch_date": "",
+    "repository_url": "",
+    "dashboard_url": ""
+  },
+  "constitutional_rules": {
+    "primary": "This JSON MUST be updated BEFORE any task execution. NO EXCEPTIONS.",
+    "enforcement": "strict",
+    "version": "2.0.0",
+    "hash": "",
+    "rules": [
+      "Read constitution before every action",
+      "Validate schema integrity before updates",
+      "Update task status to in_progress before starting",
+      "Log cost_incurred after every cloud operation",
+      "Commit to GitHub after every constitution change",
+      "Never delete completed task history",
+      "Never assume CLI account — always confirm with user",
+      "Never create cloud resources without tags",
+      "Never retry failed provisioning more than 2 times",
+      "Always capture screenshots after UI changes (desktop 1440px + mobile 375px)"
+    ]
+  },
+  "tech_stack": {
+    "frontend": {
+      "framework": "",
+      "language": "TypeScript 5.x (strict mode)",
+      "styling": "",
+      "ui_library": "",
+      "animation": "",
+      "typography": { "primary": "Inter", "mono": "JetBrains Mono", "fallback": "system-ui, sans-serif" },
+      "icons": ""
+    },
+    "backend": {
+      "runtime": "",
+      "framework": "",
+      "database": "",
+      "orm": "",
+      "auth": "",
+      "file_storage": "",
+      "cache": ""
+    },
+    "ai_services": {},
+    "deployment": {
+      "hosting": "",
+      "ci_cd": "GitHub Actions",
+      "monitoring": "",
+      "cdn": ""
+    },
+    "dev_tools": {
+      "package_manager": "pnpm",
+      "linter": "ESLint + Prettier",
+      "testing": "",
+      "version_control": "Git + GitHub"
+    }
+  },
+  "cli_configuration": {
+    "active_profile": null,
+    "require_explicit_selection": true,
+    "profiles": {}
+  },
+  "cost_optimization": {
+    "budget": {
+      "daily_limit": 50,
+      "monthly_limit": 1000,
+      "alert_thresholds": [50, 80, 95],
+      "current_spend_today": 0,
+      "current_spend_month": 0,
+      "projected_monthly": 0
+    },
+    "resource_policies": {
+      "auto_shutdown_idle": true,
+      "idle_timeout_minutes": 30,
+      "prefer_arm_instances": true,
+      "mandatory_tags": ["project", "owner", "cost-center", "auto-terminate"]
+    },
+    "active_resources": [],
+    "zombie_detection": {
+      "enabled": true,
+      "scan_interval_minutes": 15,
+      "last_scan": null,
+      "orphaned_resources": [],
+      "auto_terminate_orphans": true
+    },
+    "unit_economics": {
+      "cost_per_api_call": null,
+      "cost_per_user": null,
+      "cost_per_deployment": null
+    }
+  },
+  "workflows": [],
+  "agents": {
+    "supervisor": { "role": "Constitution Guardian + Task Router", "status": "idle", "current_task": null },
+    "research": { "role": "High-context research + validation", "status": "idle", "current_task": null },
+    "architect": { "role": "System design + API planning", "status": "idle", "current_task": null },
+    "cloud_resource": { "role": "Cost-optimized cloud provisioning", "status": "idle", "current_task": null },
+    "developer": { "role": "Code generation + documentation", "status": "idle", "current_task": null },
+    "ui_ux": { "role": "Design system enforcement", "status": "idle", "current_task": null },
+    "qa": { "role": "Testing + visual regression", "status": "idle", "current_task": null }
+  },
+  "parallel_execution": {
+    "safe_to_parallelize": [
+      "Independent file operations across different directories",
+      "Separate microservice development",
+      "UI component development (isolated)",
+      "Documentation writing",
+      "Research tasks",
+      "Image/asset optimization"
+    ],
+    "must_queue_sequential": [
+      "Database schema migrations",
+      "Shared configuration changes (.env, package.json)",
+      "API contract modifications",
+      "Infrastructure state changes",
+      "Constitution file updates (atomic lock)",
+      "Auth/security configuration changes"
+    ]
+  },
+  "validation": {
+    "pre_execution": [
+      "Constitution schema validates",
+      "Daily cost budget has remaining capacity",
+      "CLI profile selected and authenticated",
+      "All task dependencies completed",
+      "No conflicting parallel tasks"
+    ],
+    "post_execution": [
+      "Task status updated with timestamp",
+      "Comments added explaining outcome",
+      "Cost incurred logged",
+      "Screenshots captured if UI task (375px + 1440px)",
+      "Build passes",
+      "Lint passes",
+      "Tests pass",
+      "Constitution committed to GitHub"
+    ]
+  },
+  "design_system": {
+    "breakpoints": { "mobile": "375px", "tablet": "768px", "desktop": "1024px", "wide": "1440px" },
+    "approach": "mobile-first",
+    "performance_budgets": { "FCP": "< 1.5s", "LCP": "< 2.5s", "CLS": "< 0.1", "bundle_size_kb": 250 },
+    "animation_rules": {
+      "duration_micro": "150ms",
+      "duration_normal": "300ms",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    "anti_patterns": [
+      "Never use overflow:hidden on body",
+      "Never set fixed heights on text containers",
+      "Never use absolute pixel widths on layout containers",
+      "Never truncate text mid-word"
+    ]
+  },
+  "cautions": [
+    "ALWAYS validate constitution schema before any update",
+    "NEVER delete completed task history",
+    "NEVER assume CLI account",
+    "NEVER create cloud resources without mandatory tags",
+    "NEVER skip mobile viewport testing",
+    "NEVER commit .env files",
+    "ALWAYS run build + lint + test before marking complete",
+    "ALWAYS capture screenshots after UI changes"
+  ],
+  "best_practices": {
+    "development": [
+      "Use UI library pre-built blocks before custom code",
+      "Every code file gets a top-level purpose comment",
+      "TypeScript strict mode — no any without justification",
+      "One component per file, max 200 lines"
+    ],
+    "testing": [
+      "Unit tests for business logic",
+      "E2E tests for critical user flows",
+      "Visual regression for UI components",
+      "Accessibility audit on every page"
+    ]
+  },
+  "repository": {
+    "platform": "github",
+    "auto_push_on_constitution_update": true,
+    "branch_strategy": "trunk-based with short-lived feature branches",
+    "commit_convention": "conventional-commits"
+  },
+  "references": {
+    "requirements": "references/requirements.md",
+    "decision_log": "references/decision-log.md",
+    "conversation_log": "references/conversation-log.md"
+  }
+}

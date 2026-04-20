@@ -1,0 +1,183 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CDAPOS Constitution",
+  "description": "Schema for Constitution-Driven AI Project Orchestration System project files",
+  "type": "object",
+  "required": ["version", "project", "constitutional_rules", "workflows", "agents", "cost_optimization"],
+  "properties": {
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "project": {
+      "type": "object",
+      "required": ["id", "name", "status", "created_at", "last_updated"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "minLength": 1 },
+        "purpose": { "type": "string" },
+        "description": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "status": { "type": "string", "enum": ["planning", "development", "testing", "staging", "production", "maintenance"] },
+        "health_score": { "type": "number", "minimum": 0, "maximum": 100 },
+        "created_at": { "type": "string", "format": "date-time" },
+        "last_updated": { "type": "string", "format": "date-time" },
+        "last_development_date": { "type": "string", "format": "date-time" },
+        "target_launch_date": { "type": "string", "format": "date-time" },
+        "repository_url": { "type": "string" },
+        "dashboard_url": { "type": "string" }
+      }
+    },
+    "constitutional_rules": {
+      "type": "object",
+      "required": ["primary", "enforcement"],
+      "properties": {
+        "primary": { "type": "string" },
+        "enforcement": { "type": "string", "enum": ["strict", "advisory"] },
+        "version": { "type": "string" },
+        "hash": { "type": "string" },
+        "rules": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "tech_stack": {
+      "type": "object",
+      "properties": {
+        "frontend": { "type": "object" },
+        "backend": { "type": "object" },
+        "ai_services": { "type": "object" },
+        "deployment": { "type": "object" },
+        "dev_tools": { "type": "object" }
+      }
+    },
+    "cli_configuration": {
+      "type": "object",
+      "properties": {
+        "active_profile": { "type": ["string", "null"] },
+        "require_explicit_selection": { "type": "boolean" },
+        "profiles": { "type": "object" }
+      }
+    },
+    "cost_optimization": {
+      "type": "object",
+      "required": ["budget"],
+      "properties": {
+        "budget": {
+          "type": "object",
+          "required": ["daily_limit", "current_spend_today"],
+          "properties": {
+            "daily_limit": { "type": "number", "minimum": 0 },
+            "monthly_limit": { "type": "number", "minimum": 0 },
+            "alert_thresholds": { "type": "array", "items": { "type": "number" } },
+            "current_spend_today": { "type": "number", "minimum": 0 },
+            "current_spend_month": { "type": "number", "minimum": 0 },
+            "projected_monthly": { "type": "number", "minimum": 0 }
+          }
+        },
+        "resource_policies": { "type": "object" },
+        "active_resources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "type", "purpose", "tags"],
+            "properties": {
+              "id": { "type": "string" },
+              "type": { "type": "string" },
+              "purpose": { "type": "string" },
+              "start_time": { "type": "string", "format": "date-time" },
+              "estimated_cost_hour": { "type": "number" },
+              "auto_terminate_on_failure": { "type": "boolean" },
+              "tags": {
+                "type": "object",
+                "required": ["project", "owner", "cost-center"],
+                "properties": {
+                  "project": { "type": "string" },
+                  "owner": { "type": "string" },
+                  "cost-center": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "zombie_detection": { "type": "object" },
+        "unit_economics": { "type": "object" }
+      }
+    },
+    "workflows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "phase", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "phase": { "type": "string" },
+          "order": { "type": "integer" },
+          "status": { "type": "string", "enum": ["pending", "in_progress", "completed", "blocked"] },
+          "parallel_safe": { "type": "boolean" },
+          "execution_mode": { "type": "string", "enum": ["background", "live_monitoring", "mixed"] },
+          "estimated_duration_hours": { "type": "number" },
+          "dependencies": { "type": "array", "items": { "type": "string" } },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "title", "status"],
+              "properties": {
+                "id": { "type": "string" },
+                "title": { "type": "string" },
+                "description": { "type": "string" },
+                "status": { "type": "string", "enum": ["pending", "in_progress", "completed", "failed", "blocked"] },
+                "priority": { "type": "string", "enum": ["critical", "high", "medium", "low"] },
+                "dependencies": { "type": "array", "items": { "type": "string" } },
+                "execution_mode": { "type": "string" },
+                "agent": { "type": "string" },
+                "estimated_minutes": { "type": "number" },
+                "actual_minutes": { "type": ["number", "null"] },
+                "cost_incurred": { "type": "number" },
+                "started_at": { "type": ["string", "null"] },
+                "completed_at": { "type": ["string", "null"] },
+                "todo_items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["id", "text", "completed"],
+                    "properties": {
+                      "id": { "type": "string" },
+                      "text": { "type": "string" },
+                      "completed": { "type": "boolean" },
+                      "completed_at": { "type": ["string", "null"] },
+                      "verified_by": { "type": ["string", "null"] },
+                      "comments": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "author": { "type": "string" },
+                            "text": { "type": "string" },
+                            "timestamp": { "type": "string", "format": "date-time" }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "validation_criteria": { "type": "array", "items": { "type": "string" } },
+                "risk_assessment": {
+                  "type": "object",
+                  "properties": {
+                    "level": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+                    "concerns": { "type": "array", "items": { "type": "string" } },
+                    "mitigation": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "agents": { "type": "object" },
+    "parallel_execution": { "type": "object" },
+    "validation": { "type": "object" },
+    "design_system": { "type": "object" },
+    "cautions": { "type": "array", "items": { "type": "string" } },
+    "best_practices": { "type": "object" },
+    "repository": { "type": "object" }
+  }
+}

@@ -1,0 +1,18 @@
+name: Validate Constitution
+on:
+  pull_request:
+    paths: ['constitution/**/*.json']
+  push:
+    branches: [main]
+    paths: ['constitution/**/*.json']
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate all constitutions
+        run: python3 cli-tools/cdapos-validate.py
